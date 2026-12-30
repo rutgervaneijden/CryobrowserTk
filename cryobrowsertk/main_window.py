@@ -4,6 +4,7 @@ from pathlib import Path
 from platform import system
 from tkinter import ttk
 
+from .all_none_buttons import AllNoneButtons
 from .area_filter import AreaFilter
 from .areas import ANTARCTIC_AREAS, ARCTIC_AREAS
 from .cache import ensure_cache_folder, open_cache_folder
@@ -82,6 +83,7 @@ class Main(tk.Tk):
             self.sources[name] = tk.BooleanVar(self, value=name not in DISABLED_BY_DEFAULT)
             ttk.Checkbutton(
                 sources, text=name, variable=self.sources[name], command=self.refresh).pack(anchor='w')
+        AllNoneButtons(sources, self.sources.values(), self.refresh).pack(anchor='w', pady=(6, 0))
 
         self.zones = (
             AreaFilter(sidebar, 'Arctic zones', ARCTIC_AREAS, self.filter_areas),

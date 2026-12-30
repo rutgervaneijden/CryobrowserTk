@@ -3,6 +3,7 @@ from collections import Counter
 from collections.abc import Callable
 from tkinter import ttk
 
+from .all_none_buttons import AllNoneButtons
 from .areas import Area
 
 
@@ -11,7 +12,6 @@ class AreaFilter(ttk.LabelFrame):
 
     def __init__(self, master: tk.Misc, title: str, areas: frozenset[Area], on_change: Callable[[], None]):
         super().__init__(master, text=title, padding=8)
-        self._on_change = on_change
         self._enabled = {}
         self._labels = {}
         rows = -(-len(areas) // self.columns)
@@ -25,10 +25,8 @@ class AreaFilter(ttk.LabelFrame):
                 self, textvariable=self._labels[area], variable=self._enabled[area],
                 command=on_change).grid(row=row, column=column, sticky='w')
 
-        buttons = ttk.Frame(self)
-        buttons.grid(row=rows, column=0, columnspan=self.columns, sticky='w', pady=(6, 0))
-        ttk.Button(buttons, text='All', width=-4, command=lambda: self._set_all(True)).pack(side='left')
-        ttk.Button(buttons, text='None', width=-4, command=lambda: self._set_all(False)).pack(side='left')
+        AllNoneButtons(self, self._enabled.values(), on_change).grid(
+            row=rows, column=0, columnspan=self.columns, sticky='w', pady=(6, 0))
 
     @property
     def selected(self) -> frozenset[Area]:
@@ -41,8 +39,3 @@ class AreaFilter(ttk.LabelFrame):
     def clear_counts(self):
         for area, label in self._labels.items():
             label.set(area)
-
-    def _set_all(self, enabled: bool):
-        for variable in self._enabled.values():
-            variable.set(enabled)
-        self._on_change()
