@@ -65,7 +65,10 @@ python -m venv .venv
 | Actual size | Double-click again | ⌘ 1 | Ctrl 1 |
 | Move around | Drag | | |
 
-Downloaded charts stay in the cache until you clear it under **Settings**. To see the files, choose **File > Open Cache Folder**.
+Downloaded charts stay in the cache until you clear it:
+
+- **macOS:** clear the cache under **CryobrowserTk > Settings**, or see the files with **File > Open Cache Folder**.
+- **Windows and Linux:** clear the cache under **Tools > Options**, or see the files with **Tools > Open cache folder**.
 
 ## Building
 

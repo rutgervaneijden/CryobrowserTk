@@ -44,16 +44,17 @@ class Main(tk.Tk):
 
     def _build_menu(self):
         menu_bar = tk.Menu(self)
-        file_menu = tk.Menu(menu_bar, tearoff=False)
-        file_menu.add_command(label='Open Cache Folder…', command=open_cache_folder)
-        menu_bar.add_cascade(label='File', menu=file_menu)
+        menu = tk.Menu(menu_bar, tearoff=False)
         if system() == 'Darwin':
+            menu.add_command(label='Open Cache Folder…', command=open_cache_folder)
+            menu_bar.add_cascade(label='File', menu=menu)
             self.createcommand('tk::mac::ShowPreferences', self.open_settings)
             self.createcommand('tk::mac::Quit', self.close)
         else:
-            edit_menu = tk.Menu(menu_bar, tearoff=False)
-            edit_menu.add_command(label='Settings…', command=self.open_settings)
-            menu_bar.add_cascade(label='Edit', menu=edit_menu)
+            menu.add_command(label='Open cache folder', underline=5, command=open_cache_folder)
+            menu.add_separator()
+            menu.add_command(label='Options', underline=0, command=self.open_settings)
+            menu_bar.add_cascade(label='Tools', underline=0, menu=menu)
         self.configure(menu=menu_bar)
 
     def _build_status_bar(self):
