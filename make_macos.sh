@@ -16,6 +16,10 @@ cd "$(dirname "$0")"
     --specpath build \
     CryobrowserTk.py
 
+.venv/bin/python make_version_info.py dist/CryobrowserTk.app/Contents/Info.plist
+codesign --force --deep --sign - dist/CryobrowserTk.app
+touch dist/CryobrowserTk.app
+
 rm -rf build/dmg dist/CryobrowserTk.dmg
 mkdir -p build/dmg
 ditto dist/CryobrowserTk.app build/dmg/CryobrowserTk.app

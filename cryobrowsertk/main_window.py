@@ -14,6 +14,7 @@ from .settings import Settings
 from .sources import DISABLED_BY_DEFAULT, SOURCES
 from .thumbnails import Thumbnails
 from .tooltip import Tooltip
+from .version import NAME
 from .zoom_bar import ZoomBar
 
 POLL_INTERVAL = 50
@@ -23,7 +24,7 @@ class Main(tk.Tk):
     def __init__(self):
         super().__init__(className='Cryobrowser')
         ensure_cache_folder()
-        self.title('CryobrowserTk')
+        self.title(NAME)
         width = min(1440, self.winfo_screenwidth() - 60)
         height = min(960, self.winfo_screenheight() - 110)
         self.geometry(f'{width}x{height}')
