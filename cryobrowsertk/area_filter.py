@@ -27,8 +27,8 @@ class AreaFilter(ttk.LabelFrame):
 
         buttons = ttk.Frame(self)
         buttons.grid(row=rows, column=0, columnspan=self.columns, sticky='w', pady=(6, 0))
-        ttk.Button(buttons, text='All', width=4, command=lambda: self._set_all(True)).pack(side='left')
-        ttk.Button(buttons, text='None', width=4, command=lambda: self._set_all(False)).pack(side='left')
+        ttk.Button(buttons, text='All', width=-4, command=lambda: self._set_all(True)).pack(side='left')
+        ttk.Button(buttons, text='None', width=-4, command=lambda: self._set_all(False)).pack(side='left')
 
     @property
     def selected(self) -> frozenset[Area]:

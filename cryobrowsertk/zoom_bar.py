@@ -48,6 +48,6 @@ class ZoomBar(ttk.Frame):
         self._view.actual_size()
 
     def _button(self, text: str, tip: str, command):
-        button = ttk.Button(self, text=text, width=3, command=command)
+        button = ttk.Button(self, text=text, width=-3, command=command)
         button.pack(side='left')
         Tooltip(button, tip)

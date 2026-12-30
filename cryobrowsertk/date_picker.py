@@ -44,7 +44,7 @@ class DatePicker(ttk.Frame):
         self._title = ttk.Label(header, anchor='center')
         for text, months, side in (('«', -12, 'left'), ('‹', -1, 'left'), ('»', 12, 'right'), ('›', 1, 'right')):
             ttk.Button(
-                header, text=text, width=2,
+                header, text=text, width=-2,
                 command=lambda months=months: self._move(months)).pack(side=side)
         self._title.pack(fill='x', expand=True)
 
