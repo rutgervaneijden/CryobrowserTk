@@ -68,7 +68,7 @@ python -m venv .venv
 
 Downloaded charts stay in the cache until you clear it:
 
-- **macOS:** clear the cache under **CryobrowserTk > Settings**, or see the files with **File > Open Cache Folder**.
+- **macOS:** clear the cache under **CryobrowserTk > Settings**, or see the files with **File > Open cache folder**.
 - **Windows and Linux:** clear the cache under **Tools > Options**, or see the files with **Tools > Open cache folder**.
 
 ## Building

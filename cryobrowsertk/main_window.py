@@ -48,7 +48,7 @@ class Main(tk.Tk):
         menu_bar = tk.Menu(self)
         menu = tk.Menu(menu_bar, tearoff=False)
         if system() == 'Darwin':
-            menu.add_command(label='Open Cache Folder…', command=open_cache_folder)
+            menu.add_command(label='Open cache folder…', command=open_cache_folder)
             menu_bar.add_cascade(label='File', menu=menu)
             self.createcommand('tk::mac::ShowPreferences', self.open_settings)
             self.createcommand('tk::mac::Quit', self.close)
