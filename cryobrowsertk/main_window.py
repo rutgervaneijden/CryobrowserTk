@@ -19,6 +19,7 @@ from .version import NAME
 from .zoom_bar import ZoomBar
 
 POLL_INTERVAL = 50
+SOURCE_COLUMNS = 2
 
 
 class Main(tk.Tk):
@@ -79,11 +80,16 @@ class Main(tk.Tk):
         sources = ttk.LabelFrame(sidebar, text='Sources', padding=8)
         sources.pack(fill='x', pady=8)
         self.sources = {}
-        for name in SOURCES:
+        rows = -(-len(SOURCES) // SOURCE_COLUMNS)
+        for index, name in enumerate(SOURCES):
+            column, row = divmod(index, rows)
+            sources.columnconfigure(column, weight=1)
             self.sources[name] = tk.BooleanVar(self, value=name not in DISABLED_BY_DEFAULT)
             ttk.Checkbutton(
-                sources, text=name, variable=self.sources[name], command=self.refresh).pack(anchor='w')
-        AllNoneButtons(sources, self.sources.values(), self.refresh).pack(anchor='w', pady=(6, 0))
+                sources, text=name, variable=self.sources[name],
+                command=self.refresh).grid(row=row, column=column, sticky='w')
+        AllNoneButtons(sources, self.sources.values(), self.refresh).grid(
+            row=rows, column=0, columnspan=SOURCE_COLUMNS, sticky='w', pady=(6, 0))
 
         self.zones = (
             AreaFilter(sidebar, 'Arctic zones', ARCTIC_AREAS, self.filter_areas),

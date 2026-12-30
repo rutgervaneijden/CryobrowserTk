@@ -12,7 +12,7 @@ from .areas import ALL_AREAS, Area
 TIMEOUT = 10, 30
 WORKERS = 8
 ATTEMPTS = 2
-STAMP = re.compile(r'\d{8,12}')
+STAMP = re.compile(r'(?:\d{8}-)?(\d{8,12})')
 
 
 @dataclass
@@ -28,7 +28,7 @@ class Chart:
     @property
     def stamp(self) -> str:
         match = STAMP.search(self.name)
-        return match[0] if match else ''
+        return match[1] if match else ''
 
 
 def newest(charts: list[Chart]) -> list[Chart]:

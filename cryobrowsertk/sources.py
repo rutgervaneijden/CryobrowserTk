@@ -1,5 +1,6 @@
 from datetime import date
 
+from .arctic_and_antarctic_research_institute import arctic_and_antarctic_research_institute
 from .areas import ALL_AREAS, ANTARCTIC_AREAS, Area
 from .argentine_naval_hydrographic_service import argentine_naval_hydrographic_service
 from .canadian_ice_service import canadian_ice_service
@@ -49,6 +50,7 @@ def noaadata_apps_nsidc_org(days: list[date]) -> list[Chart]:
 SOURCES = {
     'cryo.met.no': cryo_met_no,
     'ice.aari.aq': ice_aari_aq,
+    'wdc.aari.ru': arctic_and_antarctic_research_institute,
     'noaadata.apps.nsidc.org': noaadata_apps_nsidc_org,
     'ice-glaces.ec.gc.ca': canadian_ice_service,
     'download.dmi.dk': danish_meteorological_institute,

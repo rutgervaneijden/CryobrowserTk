@@ -8,7 +8,7 @@ It is written in Python with tkinter and runs on macOS, Windows and Linux.
 
 ## Features
 
-- Charts from seven sources in one window
+- Charts from eight sources in one window
 - Filtering by Arctic and Antarctic zone, with the number of charts per zone
 - An option to show the most recent version of each chart from the two weeks up to the selected date, because many charts are not published every day
 - Zooming and panning
@@ -20,6 +20,7 @@ It is written in Python with tkinter and runs on macOS, Windows and Linux.
 |---|---|---|
 | [cryo.met.no](https://cryo.met.no) | Norwegian Meteorological Institute | European Arctic and Baltic; Antarctic Peninsula and Weddell Sea in season |
 | [ice.aari.aq](http://ice.aari.aq) | AARI, US National Ice Center and Norwegian Meteorological Institute | Antarctica |
+| [wdc.aari.ru](http://wdc.aari.ru/datasets/) | Arctic and Antarctic Research Institute (AARI), Russia | Whole Arctic and the Northern Sea Route |
 | [noaadata.apps.nsidc.org](https://noaadata.apps.nsidc.org/NOAA/G02135/) | National Snow and Ice Data Center | Arctic and Antarctic, from satellite data |
 | [ice-glaces.ec.gc.ca](https://ice-glaces.ec.gc.ca) | Canadian Ice Service | Canadian Arctic, Baffin Bay, Hudson Bay, eastern Canada, Great Lakes, Alaska |
 | [download.dmi.dk](https://download.dmi.dk/public/ICESERVICE/ICECHARTS/) | Danish Meteorological Institute | Greenland |
