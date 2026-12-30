@@ -76,8 +76,8 @@ class Main(tk.Tk):
                 sources, text=name, variable=self.sources[name], command=self.refresh).pack(anchor='w')
 
         self.zones = (
-            AreaFilter(sidebar, 'Arctic Zones', ARCTIC_AREAS, self.filter_areas),
-            AreaFilter(sidebar, 'Antarctic Zones', ANTARCTIC_AREAS, self.filter_areas))
+            AreaFilter(sidebar, 'Arctic zones', ARCTIC_AREAS, self.filter_areas),
+            AreaFilter(sidebar, 'Antarctic zones', ANTARCTIC_AREAS, self.filter_areas))
         for zones in self.zones:
             zones.pack(fill='x', pady=(0, 8))
 
@@ -92,12 +92,12 @@ class Main(tk.Tk):
 
     def _update_charts_title(self):
         day = self.calendar.selected
-        self.charts_group.configure(text=f'Available Charts for {day.day} {day:%b %Y}')
+        self.charts_group.configure(text=f'Available charts for {day.day} {day:%b %Y}')
 
     def _build_browser(self):
         container = ttk.Frame(self, padding=(6, 12, 12, 0))
         container.pack(side='left', fill='both', expand=True)
-        browser = ttk.LabelFrame(container, text='Browser', padding=8)
+        browser = ttk.LabelFrame(container, text='Chart browser', padding=8)
         browser.pack(fill='both', expand=True)
         zoom_bar = ZoomBar(browser)
         zoom_bar.pack(side='top', fill='x', pady=(0, 8))
