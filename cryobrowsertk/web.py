@@ -3,12 +3,13 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 from bs4 import BeautifulSoup
-from requests import get, head
+from requests import ConnectionError, RequestException, get, head
 
 from .areas import ALL_AREAS, Area
 
 TIMEOUT = 10, 30
 WORKERS = 8
+ATTEMPTS = 2
 
 
 @dataclass
@@ -25,14 +26,21 @@ def links(base_url: str, accept: Callable[[str], bool]) -> list[str]:
     return [f'{base_url}{href}' for href in hrefs if accept(href)]
 
 
-def available(candidates: list[Chart]) -> list[Chart]:
-    with ThreadPoolExecutor(WORKERS) as pool:
+def available(candidates: list[Chart], workers: int = WORKERS) -> list[Chart]:
+    with ThreadPoolExecutor(workers) as pool:
         found = list(pool.map(_exists, candidates))
-    return [chart for chart, exists in zip(candidates, found) if exists]
+    if all(exists is None for exists in found):
+        raise ConnectionError('No response')
+    return [chart for chart, exists in zip(candidates, found) if exists is not False]
 
 
-def _exists(chart: Chart) -> bool:
-    return head(chart.url, timeout=TIMEOUT).status_code == 200
+def _exists(chart: Chart) -> bool | None:
+    for _ in range(ATTEMPTS):
+        try:
+            return head(chart.url, timeout=TIMEOUT).status_code == 200
+        except RequestException:
+            continue
+    return None
 
 
 def charts(

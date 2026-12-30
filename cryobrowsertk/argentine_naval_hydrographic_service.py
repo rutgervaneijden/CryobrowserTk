@@ -4,6 +4,7 @@ from .areas import Area
 from .web import Chart, available
 
 ARCHIVE = 'https://www.hidro.gob.ar/ArchivosUp/Glacio'
+WORKERS = 3
 
 ZONES = (
     ('ZONA1', 'DrakePassage'),
@@ -21,4 +22,4 @@ ZONES = (
 def argentine_naval_hydrographic_service(day: date) -> list[Chart]:
     return available([
         Chart(f'{ARCHIVE}/{day:%Y%m%d}_{code}.jpg', f'SHN_{day:%Y%m%d}_{name}.jpg', frozenset({Area.WEDDELL}))
-        for code, name in ZONES])
+        for code, name in ZONES], WORKERS)
