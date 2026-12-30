@@ -36,11 +36,15 @@ REGIONS = (
 VARIANTS = (('CT', 'Concentration'), ('SD', 'Stage'))
 
 
-def canadian_ice_service(day: date) -> list[Chart]:
-    return available([
+def canadian_ice_service(days: list[date]) -> list[Chart]:
+    return available([_candidates(day) for day in days])
+
+
+def _candidates(day: date) -> list[Chart]:
+    return [
         Chart(
             f'{ARCHIVE}/AOI_{folder}/Charts/{prefix}_a{folder}_{day:%Y%m%d}_{code}{suffix}.gif',
             f'CIS_{day:%Y%m%d}_{region}_{variant}.gif',
             frozenset(areas))
         for folder, prefix, code, region, areas in REGIONS
-        for suffix, variant in VARIANTS])
+        for suffix, variant in VARIANTS]

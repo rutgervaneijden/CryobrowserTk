@@ -8,11 +8,12 @@ from .area_filter import AreaFilter
 from .areas import ANTARCTIC_AREAS, ARCTIC_AREAS
 from .cache import ensure_cache_folder, open_cache_folder
 from .date_picker import DatePicker
-from .fetcher import ChartReady, Failed, Fetcher, Finished, Found, Progress, Results, Searching
+from .fetcher import LOOKBACK, ChartReady, Failed, Fetcher, Finished, Found, Progress, Results, Searching
 from .image_view import ImageView
 from .settings import Settings
 from .sources import DISABLED_BY_DEFAULT, SOURCES
 from .thumbnails import Thumbnails
+from .tooltip import Tooltip
 from .zoom_bar import ZoomBar
 
 POLL_INTERVAL = 50
@@ -66,6 +67,11 @@ class Main(tk.Tk):
         date_group.pack(fill='x')
         self.calendar = DatePicker(date_group, date.today(), self.select_date)
         self.calendar.pack(fill='x')
+        self.latest = tk.BooleanVar(self, value=False)
+        latest = ttk.Checkbutton(
+            date_group, text='Show latest charts up to this date', variable=self.latest, command=self.toggle_latest)
+        latest.pack(anchor='w', pady=(8, 0))
+        Tooltip(latest, f'Shows the most recent version of each chart, up to {LOOKBACK} days old')
 
         sources = ttk.LabelFrame(sidebar, text='Sources', padding=8)
         sources.pack(fill='x', pady=8)
@@ -92,7 +98,8 @@ class Main(tk.Tk):
 
     def _update_charts_title(self):
         day = self.calendar.selected
-        self.charts_group.configure(text=f'Available charts for {day.day} {day:%b %Y}')
+        period = 'up to' if self.latest.get() else 'for'
+        self.charts_group.configure(text=f'Available charts {period} {day.day} {day:%b %Y}')
 
     def _build_browser(self):
         container = ttk.Frame(self, padding=(6, 12, 12, 0))
@@ -120,6 +127,11 @@ class Main(tk.Tk):
             zones.clear_counts()
         self.refresh()
 
+    def toggle_latest(self):
+        self._update_charts_title()
+        if self.fetcher:
+            self.refresh()
+
     def filter_areas(self):
         if self.fetcher:
             self.refresh()
@@ -130,7 +142,7 @@ class Main(tk.Tk):
         self._update_charts_title()
         sources = [name for name, enabled in self.sources.items() if enabled.get()]
         areas = frozenset().union(*(zones.selected for zones in self.zones))
-        self.fetcher = Fetcher(self.calendar.selected, sources, areas, self.results)
+        self.fetcher = Fetcher(self.calendar.selected, self.latest.get(), sources, areas, self.results)
         self.fetcher.start()
         self._poll()
 

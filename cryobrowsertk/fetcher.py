@@ -1,6 +1,6 @@
 from collections import Counter
 from dataclasses import dataclass, field
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from queue import Empty, SimpleQueue
 from threading import Event, Thread
@@ -13,14 +13,15 @@ from .areas import Area
 from .cache import cache_folder, ensure_cache_folder
 from .pdf import pdf_to_png
 from .sources import SOURCES
-from .web import TIMEOUT, Chart
+from .web import TIMEOUT, Chart, newest
 
 THUMBNAIL_SIZE = 192
+LOOKBACK = 14
 
 
 @dataclass
 class Results:
-    charts: dict[str, list[Chart]] = field(default_factory=dict)
+    charts: dict[tuple[str, bool], list[Chart]] = field(default_factory=dict)
     thumbnails: dict[str, Image.Image] = field(default_factory=dict)
 
 
@@ -58,9 +59,11 @@ class Finished:
 
 
 class Fetcher(Thread):
-    def __init__(self, day: date, sources: list[str], areas: frozenset[Area], results: Results):
+    def __init__(
+            self, day: date, latest: bool, sources: list[str], areas: frozenset[Area], results: Results):
         super().__init__(daemon=True)
         self.day = day
+        self.latest = latest
         self.sources = sources
         self.areas = areas
         self.results = results
@@ -84,14 +87,14 @@ class Fetcher(Thread):
         for source in self.sources:
             if self._interrupted.is_set():
                 return
-            if source not in self.results.charts:
+            if (source, self.latest) not in self.results.charts:
                 self._events.put(Searching(source))
                 try:
-                    self.results.charts[source] = SOURCES[source](self.day)
+                    self.results.charts[source, self.latest] = self._search(source)
                 except RequestException:
                     failures[source] = None
                     continue
-            charts += self.results.charts[source]
+            charts += self.results.charts[source, self.latest]
             self._events.put(Found(Counter(area for chart in charts for area in chart.areas)))
         charts = [chart for chart in charts if chart.areas & self.areas]
 
@@ -108,6 +111,11 @@ class Fetcher(Thread):
             self._events.put(Failed(f'Could not fetch: {", ".join(failures)}'))
         else:
             self._events.put(Finished())
+
+    def _search(self, source: str) -> list[Chart]:
+        if not self.latest:
+            return SOURCES[source]([self.day])
+        return newest(SOURCES[source]([self.day - timedelta(days=age) for age in range(LOOKBACK + 1)]))
 
     def _fetch(self, chart: Chart):
         path = cache_folder / chart.name

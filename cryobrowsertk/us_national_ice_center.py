@@ -19,7 +19,11 @@ PRODUCTS = (
 )
 
 
-def us_national_ice_center(day: date) -> list[Chart]:
-    return available([
+def us_national_ice_center(days: list[date]) -> list[Chart]:
+    return available([_candidates(day) for day in days])
+
+
+def _candidates(day: date) -> list[Chart]:
+    return [
         Chart(f'{ARCHIVE}?prd={product}{day:%m%d%Y}', f'USNIC_{day:%Y%m%d}_{name}.png', frozenset(areas))
-        for product, name, areas in PRODUCTS])
+        for product, name, areas in PRODUCTS]

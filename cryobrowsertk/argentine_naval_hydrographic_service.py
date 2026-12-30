@@ -19,7 +19,11 @@ ZONES = (
 )
 
 
-def argentine_naval_hydrographic_service(day: date) -> list[Chart]:
-    return available([
+def argentine_naval_hydrographic_service(days: list[date]) -> list[Chart]:
+    return available([_candidates(day) for day in days], WORKERS)
+
+
+def _candidates(day: date) -> list[Chart]:
+    return [
         Chart(f'{ARCHIVE}/{day:%Y%m%d}_{code}.jpg', f'SHN_{day:%Y%m%d}_{name}.jpg', frozenset({Area.WEDDELL}))
-        for code, name in ZONES], WORKERS)
+        for code, name in ZONES]

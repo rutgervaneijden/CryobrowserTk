@@ -24,30 +24,26 @@ def _met_norway_areas(name: str) -> frozenset[Area]:
     return ALL_AREAS
 
 
-def cryo_met_no(day: date) -> list[Chart]:
-    base_url = f'https://cryo.met.no/archive/ice-service/icecharts/quicklooks/{day:%Y/%Y%m%d}/'
-    return charts(base_url, lambda href: href.endswith('.png'), _met_norway_areas)
+def cryo_met_no(days: list[date]) -> list[Chart]:
+    return charts(
+        [f'https://cryo.met.no/archive/ice-service/icecharts/quicklooks/{day:%Y/%Y%m%d}/' for day in days],
+        lambda href: href.endswith('.png'), _met_norway_areas)
 
 
-def ice_aari_aq(day: date) -> list[Chart]:
-    found = []
-    for provider in ('nic', 'aari'):
-        base_url = f'http://ice.aari.aq/antice/{day:%Y/%m/%Y%m%d}_{provider}/'
-        found += charts(
-            base_url, lambda href: href.endswith(('_ct.png', '_sd.png')),
-            lambda name: ANTARCTIC_AREAS)
-    return found
+def ice_aari_aq(days: list[date]) -> list[Chart]:
+    return charts(
+        [f'http://ice.aari.aq/antice/{day:%Y/%m/%Y%m%d}_{provider}/' for day in days for provider in ('nic', 'aari')],
+        lambda href: href.endswith(('_ct.png', '_sd.png')), lambda name: ANTARCTIC_AREAS)
 
 
-def noaadata_apps_nsidc_org(day: date) -> list[Chart]:
-    found = []
-    for hemisphere, areas in (('north', frozenset({Area.ARCTIC_OCEAN})), ('south', ANTARCTIC_AREAS)):
-        base_url = f'https://noaadata.apps.nsidc.org/NOAA/G02135/{hemisphere}/daily/images/{day:%Y/%m_%b}/'
-        for suffix in ('conc_hires_v4.0.png', 'extn_hires_v4.0.png'):
-            found += charts(
-                base_url, lambda href: href[2:10] == f'{day:%Y%m%d}' and href.endswith(suffix),
-                lambda name: areas)
-    return found
+def noaadata_apps_nsidc_org(days: list[date]) -> list[Chart]:
+    stamps = {f'{day:%Y%m%d}' for day in days}
+    months = dict.fromkeys(f'{day:%Y/%m_%b}' for day in days)
+    return charts(
+        [f'https://noaadata.apps.nsidc.org/NOAA/G02135/{hemisphere}/daily/images/{month}/'
+            for hemisphere in ('north', 'south') for month in months],
+        lambda href: href[2:10] in stamps and href.endswith(('conc_hires_v4.0.png', 'extn_hires_v4.0.png')),
+        lambda name: frozenset({Area.ARCTIC_OCEAN}) if name.startswith('N') else ANTARCTIC_AREAS)
 
 
 SOURCES = {
