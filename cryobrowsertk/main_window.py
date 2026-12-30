@@ -4,6 +4,7 @@ from pathlib import Path
 from platform import system
 from tkinter import ttk
 
+from .about import About
 from .all_none_buttons import AllNoneButtons
 from .area_filter import AreaFilter
 from .areas import ANTARCTIC_AREAS, ARCTIC_AREAS
@@ -15,6 +16,7 @@ from .settings import Settings
 from .sources import DISABLED_BY_DEFAULT, SOURCES
 from .thumbnails import Thumbnails
 from .tooltip import Tooltip
+from .user_manual import UserManual
 from .version import NAME
 from .zoom_bar import ZoomBar
 
@@ -32,7 +34,7 @@ class Main(tk.Tk):
         self.geometry(f'{width}x{height}')
         self.fetcher = None
         self.results = Results()
-        self.settings = None
+        self.windows = {}
         self._poll_timer = None
         self._status_timer = None
 
@@ -52,11 +54,17 @@ class Main(tk.Tk):
             menu_bar.add_cascade(label='File', menu=menu)
             self.createcommand('tk::mac::ShowPreferences', self.open_settings)
             self.createcommand('tk::mac::Quit', self.close)
+            self.createcommand('tkAboutDialog', self.open_about)
         else:
             menu.add_command(label='Open cache folder', underline=5, command=open_cache_folder)
             menu.add_separator()
             menu.add_command(label='Options', underline=0, command=self.open_settings)
             menu_bar.add_cascade(label='Tools', underline=0, menu=menu)
+        help_menu = tk.Menu(menu_bar, tearoff=False)
+        help_menu.add_command(label='User manual', underline=0, command=self.open_user_manual)
+        help_menu.add_separator()
+        help_menu.add_command(label='About', underline=0, command=self.open_about)
+        menu_bar.add_cascade(label='Help', underline=0, menu=help_menu)
         self.configure(menu=menu_bar)
 
     def _build_status_bar(self):
@@ -125,11 +133,21 @@ class Main(tk.Tk):
         zoom_bar.attach(self.image_view)
 
     def open_settings(self):
-        if self.settings and self.settings.winfo_exists():
-            self.settings.lift()
-            self.settings.focus_set()
+        self._open(Settings)
+
+    def open_user_manual(self):
+        self._open(UserManual)
+
+    def open_about(self):
+        self._open(About)
+
+    def _open(self, kind: type[tk.Toplevel]):
+        window = self.windows.get(kind)
+        if window and window.winfo_exists():
+            window.lift()
+            window.focus_set()
         else:
-            self.settings = Settings(self)
+            self.windows[kind] = kind(self)
 
     def select_date(self):
         self.results = Results()

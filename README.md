@@ -55,6 +55,8 @@ python -m venv .venv
 
 ## Using the app
 
+The full user manual is in the app itself, under **Help > User manual**. In short:
+
 1. Click a date to fetch its charts.
 2. Untick the sources and zones you do not need. This also makes fetching faster.
 3. Click a thumbnail to open the chart.
