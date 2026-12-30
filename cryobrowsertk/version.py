@@ -1,5 +1,5 @@
 NAME = 'CryobrowserTk'
-VERSION = '0.0.1'
+VERSION = '0.0.2'
 COMPANY = 'rveSoft'
 DESCRIPTION = 'Sea ice chart browser'
 COPYRIGHT = f'© 2026 {COMPANY}'
