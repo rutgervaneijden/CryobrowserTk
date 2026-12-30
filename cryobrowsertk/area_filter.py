@@ -14,7 +14,7 @@ class AreaFilter(ttk.LabelFrame):
         self._on_change = on_change
         self._enabled = {}
         self._labels = {}
-        rows = -(-(len(areas) + 1) // self.columns)
+        rows = -(-len(areas) // self.columns)
         for column in range(self.columns):
             self.columnconfigure(column, weight=1, uniform='area')
         for index, area in enumerate(area for area in Area if area in areas):
@@ -26,7 +26,7 @@ class AreaFilter(ttk.LabelFrame):
                 command=on_change).grid(row=row, column=column, sticky='w')
 
         buttons = ttk.Frame(self)
-        buttons.grid(row=rows - 1, column=self.columns - 1, sticky='w')
+        buttons.grid(row=rows, column=0, columnspan=self.columns, sticky='w', pady=(6, 0))
         ttk.Button(buttons, text='All', width=4, command=lambda: self._set_all(True)).pack(side='left')
         ttk.Button(buttons, text='None', width=4, command=lambda: self._set_all(False)).pack(side='left')
 
